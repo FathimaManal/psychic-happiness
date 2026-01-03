@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <div class="header">
+            <h1>Product Manager</h1>
+            <p>Manage your product inventory with ease</p>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search products...">
+            
+            <div class="button-group">
+                <div class="toggle-group">
+                    <button class="toggle-btn active" data-view="grid">
+                        Grid View
+                    </button>
+                    <button class="toggle-btn" data-view="list">
+                        List View
+                    </button>
+                </div>
+                <button id="addBtn" class="add-btn">Add Product</button>
+            </div>
+        </div>
+
+        <div id="productContainer" class="product-grid"></div>
+
+        <div id="pagination" class="pagination"></div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 id="modalTitle">Add Product</h2>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                
+                <div class="form-group">
+                    <label for="productName">Product Name *</label>
+                    <input type="text" id="productName" required>
+                    <span class="error-msg" id="nameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Price (₹) *</label>
+                    <input type="number" id="productPrice" required min="0">
+                    <span class="error-msg" id="priceError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Category *</label>
+                    <input type="text" id="productCategory" required>
+                    <span class="error-msg" id="categoryError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="productStock">Stock</label>
+                    <input type="number" id="productStock" min="0" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="productImage">Image URL</label>
+                    <input type="text" id="productImage" placeholder="/image.png">
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="submit-btn">Save Product</button>
+                    <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
